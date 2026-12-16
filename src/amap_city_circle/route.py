@@ -24,7 +24,7 @@ def build_driving_url(
         "key": key,
         "strategy": strategy,
         "extensions": extensions,  # base | all
-        "ferry": ferry,            # 0 不考虑轮渡 / 1 考虑轮渡
+        "ferry": ferry,            # 0 使用轮渡 / 1 不使用轮渡
         # 不传 nosteps（默认 0），保留完整步骤 steps
     }
     return f"{DRIVING_URL}?{urllib.parse.urlencode(params)}"
@@ -42,7 +42,7 @@ def fetch_driving(
 ) -> Tuple[Dict[str, Any], str]:
     """调用驾车路径规划，返回 (完整响应, 原始文本)。支持多 key 轮换与缓存。
 
-    ferry：0 不考虑轮渡 / 1 考虑轮渡（默认 0，向后兼容；跨海城市对如青岛⇄大连建议设 1）。
+    ferry：0 使用轮渡 / 1 不使用轮渡（默认 0；跨海城市对如青岛⇄大连走海路请设 0）。
     """
     ckey = f"driving:{origin_pt}|{destination_pt}|{strategy}|{extensions}|{ferry}"
     if cache is not None:

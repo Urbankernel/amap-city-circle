@@ -66,7 +66,7 @@ def parse_args(argv: Optional[list] = None) -> argparse.Namespace:
     parser.add_argument("--extensions", default=None, choices=["base", "all"],
                         help="返回信息量（默认 all，保留全量字段）")
     parser.add_argument("--ferry", type=int, default=None, choices=[0, 1],
-                        help="驾车路径是否考虑轮渡（默认 0 不考虑；跨海城市对如青岛⇄大连建议设 1）")
+                        help="驾车路径是否使用轮渡（默认 0 使用；跨海城市对如青岛⇄大连走海路请设 0）")
     parser.add_argument("--outdir", default=None,
                         help="结果输出根目录（默认 ./output；每次运行在其下自动创建「时间戳_任务标签」子目录）")
     parser.add_argument("--basemap", default=None, choices=["tianditu", "cartodb"],

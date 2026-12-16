@@ -93,7 +93,7 @@ encoding: auto               # CSV 编码（auto / gbk / utf-8 / gb18030）
 sleep: 1.0                   # 每次请求间隔（秒）
 strategy: 10                 # 驾车策略编号（0~20）
 extensions: all              # 返回信息量（base / all）
-ferry: 0                     # 是否考虑轮渡（0/1；跨海城市对建议 1）
+ferry: 0                     # 是否使用轮渡（0 使用 / 1 不使用；跨海城市对走海路设 0）
 city: ""                     # geocode city 限定（同名歧义时锁定城市）
 workers: 1                   # 批量并发线程数（1 串行）
 outdir: output               # 结果根目录；每次运行自动建「时间戳_任务标签」子目录
@@ -165,7 +165,7 @@ city_circle --config configs/config.yaml --dest-file examples/city_pairs.example
 | `--top-k` | `5` | HTML 网络图：每个起点保留时长最短的 K 个终点（`0` = 全连） |
 | `--strategy` | `10` | 驾车策略编号（0~20，见 `--help` 对照表） |
 | `--extensions` | `all` | 返回信息量（`base` / `all`） |
-| `--ferry` | `0` | 是否考虑轮渡（`0` 不考虑 / `1` 考虑；跨海城市对如烟台⇄大连建议 `1`） |
+| `--ferry` | `0` | 是否使用轮渡（`0` 使用 / `1` 不使用；跨海城市对如烟台⇄大连走海路设 `0`） |
 | `--outdir` | `output` | 结果输出根目录；每次运行在其下自动创建「时间戳_任务标签」子目录 |
 | `--basemap` | `tianditu` | HTML 底图（`tianditu` / `cartodb`） |
 | `--keep-raw` | 关 | 批量模式额外保存每对完整原始 JSON |
