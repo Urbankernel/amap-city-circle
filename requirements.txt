@@ -1,0 +1,9 @@
+# amap-city-circle 依赖清单
+#
+# 核心功能零第三方依赖，仅用 Python 标准库（要求 Python >= 3.9）。
+# 唯一需要额外安装的第三方包是 pyshp（Shapefile 导出用，可选）。
+#
+# 安装（含 Shapefile 导出支持）：
+#     pip install -r requirements.txt
+
+pyshp>=2.3

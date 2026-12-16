@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amap-city-circle"
+version = "0.1.0"
+description = "高德地图城市间真实驾车路径工具：输入城市清单，计算驾车时间/距离/直线距离/绕行系数并聚合城市级可达性指标，导出 CSV（汇总/矩阵/指标）/GeoJSON/Shapefile/JSON/天地图交互 HTML（WGS-84）。"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Urbankernel" }]
+keywords = ["amap", "gaode", "driving", "route", "city", "gis", "geojson", "shapefile"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+# 核心零第三方依赖；Shapefile 导出可选安装 pyshp
+dependencies = []
+
+[project.optional-dependencies]
+shp = ["pyshp"]
+
+[project.scripts]
+city_circle = "amap_city_circle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+amap_city_circle = ["py.typed", "static/*", "static/images/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

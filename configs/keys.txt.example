@@ -1,0 +1,22 @@
+# amap-city-circle key 文件示例
+# 使用方法：复制本文件为 keys.txt 后填入你的 key：
+#     cp configs/keys.txt.example configs/keys.txt
+#
+# 每行一个 key，支持 # 注释、空行、以及逗号分隔多个。
+# 三类 key 统一放在本文件（推荐方式，key 不进 git）：
+#   - 无前缀 或 amap: 前缀  → 高德 Web 服务 key（可多个）
+#   - tianditu: 前缀         → 天地图 tk（一个）
+#   - carto: 前缀            → CartoDB key（一个）
+# 此文件应被 .gitignore 排除，避免 key 泄露。
+
+# ===== 高德开放平台 Web 服务 key（申请：https://lbs.amap.com/）=====
+你的高德key1
+你的高德key2
+# 也可加 amap: 前缀或一行逗号分隔多个：
+# amap: 你的高德key3,你的高德key4
+
+# ===== 天地图 key（申请：https://console.tianditu.gov.cn/）=====
+tianditu: 你的天地图tk
+
+# ===== CartoDB key（申请：https://carto.com/basemaps/apikey/）=====
+carto: 你的cartodbkey

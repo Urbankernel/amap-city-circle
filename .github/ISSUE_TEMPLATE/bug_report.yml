@@ -1,0 +1,41 @@
+name: Bug 反馈
+description: 报告脚本运行中的错误或异常行为
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境信息
+      description: Python 版本、操作系统、是否安装 pyshp 等
+      placeholder: "Python 3.12 / Windows 11 / pyshp 3.1.14"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 请给出可复现的最小命令与输入
+      placeholder: "python scripts/driving_route.py --dest-file ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为（含报错信息）
+      description: 请贴出完整报错或异常输出（注意脱敏 key）
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 失败清单
+      description: 如有，粘贴终端输出的「失败清单」或相关日志
+    validations:
+      required: false

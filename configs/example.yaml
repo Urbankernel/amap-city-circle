@@ -1,0 +1,76 @@
+# amap-city-circle 示例配置文件
+# 使用方法：复制本文件为 config.yaml 后按需修改：
+#     cp configs/example.yaml configs/config.yaml
+#
+# 优先级：命令行参数 > 本配置文件 > 内置默认值。
+# 所有参数都可用命令行同名参数（把下划线换成连字符）覆盖，例如：
+#     python -m amap_city_circle --sleep 2.0 --top-k 3
+
+# ===== 高德 key =====
+# 三种设置方式（推荐方式二，key 不进 git）：
+# 方式一：命令行 --key k1,k2,k3（优先级最高）
+# 方式二：外部文件 configs/keys.txt（由 keys.txt.example 复制后填写）
+# 方式三：下方 amap_keys 直接内联（不推荐提交到仓库）
+
+# 外部 key 文件路径（推荐；每行一个 key，支持 # 注释）
+key_file: configs/keys.txt
+
+# 直接内联 key（仅当不想用外部文件时启用；可写列表或逗号分隔字符串）
+amap_keys: []
+# amap_keys: ["你的key1", "你的key2"]
+# amap_keys: 你的key1,你的key2
+
+# ===== 地图 key =====
+# 天地图 tk / CartoDB key 也可像高德 key 一样放在 configs/keys.txt（推荐）：
+#   tianditu: 你的tk
+#   carto: 你的cartokey
+# 此处为「直接在配置文件内联」的备选方式（优先级低于 keys.txt）。
+# 天地图 tk（交互 HTML 底图；留空则降级 CartoDB）
+tianditu_tk: ""
+# CartoDB key（无 tk 时使用；留空则瓦片带水印）
+carto_key: ""
+
+# ===== 输入 =====
+# 单对模式起点/终点（城市名或 "lng,lat" 坐标）
+origin: ""
+destination: ""
+# CSV 批量模式输入文件（与 origin/destination 二选一）
+dest_file: ""
+# CSV 文件编码（auto 自动探测；可显式 gbk / utf-8 / gb18030）
+encoding: auto
+
+# ===== 请求参数 =====
+# 每次 API 请求之间的间隔秒数（每对城市约 3 次请求；个人开发者建议 1.0~2.0）
+sleep: 1.0
+# 驾车策略编号（0~20，默认 10）
+strategy: 10
+# 返回信息量 base | all
+extensions: all
+# 是否考虑轮渡（0 不考虑 / 1 考虑；跨海城市对如青岛⇄大连建议设 1）
+ferry: 0
+# 地理编码 city 限定（城市名存在同名歧义时锁定城市；留空不限定）
+city: ""
+# 批量模式并发线程数（1 串行；建议对齐高德 key 的 QPS 配额，个人约 3）
+workers: 1
+
+# ===== 输出 =====
+# 结果输出目录
+outdir: output
+# 轨迹 Douglas-Peucker 抽稀容差（米；0 不抽稀，全量跑建议 10~20）
+simplify: 0.0
+# HTML 网络图 top-K：每个起点保留时长最短的 K 个终点（0 全连）
+top_k: 5
+# 批量模式额外保存每对完整原始 JSON
+keep_raw: false
+# HTML 底图：tianditu | cartodb
+basemap: tianditu
+# 跳过 Shapefile（路径线 + 城市点）
+skip_shp: false
+# 跳过交互 HTML
+skip_html: false
+
+# ===== 缓存 =====
+# SQLite 响应缓存文件路径（断点续跑）
+cache: cache.db
+# 禁用缓存
+no_cache: false
